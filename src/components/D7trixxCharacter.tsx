@@ -81,10 +81,6 @@ function applyCharacterVertexColors(geometry: THREE.BufferGeometry) {
 
   const hair = new THREE.Color("#231c1a");
   const skin = new THREE.Color("#dc9b6e");
-  const brow = new THREE.Color("#261d1a");
-  const tilak = new THREE.Color("#d9261c");
-  const goatee = new THREE.Color("#4f3a30");
-  const gold = new THREE.Color("#f2b91b");
   const saffron = new THREE.Color("#f25e0a");
   const saffronDeep = new THREE.Color("#df4d04");
   const goldBorder = new THREE.Color("#e8a828");
@@ -95,40 +91,17 @@ function applyCharacterVertexColors(geometry: THREE.BufferGeometry) {
     const x = pos.getX(i);
     const y = pos.getY(i);
     const z = pos.getZ(i);
-    const ax = Math.abs(x);
 
-    if (y > 0.808 || (y > 0.68 && z < -0.025 && ax < 0.14)) {
+    if (y > 0.808) {
+      // Only the curly hair on top is black
       c.copy(hair);
-    } else if (y > 0.605 && ax < 0.13) {
-      c.copy(skin);
-      // Clean small red tilak on center forehead
-      if (z > 0.095 && y >= 0.742 && y <= 0.785 && ax < 0.011) {
-        c.copy(tilak);
-      } else if (z > 0.098 && y >= 0.695 && y <= 0.712 && ax >= 0.025 && ax <= 0.041) {
-        // Subtle eye pupils only (no dark band across the eyes)
-        c.copy(brow);
-      } else if (z > 0.088 && y >= 0.612 && y <= 0.648 && ax < 0.036) {
-        c.copy(goatee);
-      }
-    } else if (y >= 0.545 && y <= 0.592 && ax < 0.105) {
-      c.copy(gold);
-    } else if (y >= 0.505 && y <= 0.525 && ax < 0.095 && z > 0.03) {
-      c.copy(gold);
     } else if (y > 0.155) {
+      // Entire face, neck, chest, abs, and arms are clean warm skin color
       c.copy(skin);
-      // Left wrist gold bangles in T-pose
-      if (x > 0.44 && y >= 0.34 && y <= 0.46) {
-        c.copy(gold);
-      }
     } else if (y >= -0.84) {
-      if (y >= 0.115) {
-        c.copy(goldBorder);
-      } else if (y <= -0.775) {
-        c.copy(goldBorder);
-      } else if (z > 0.11 && x > -0.025 && x < 0.055) {
+      if (y >= 0.115 || y <= -0.775) {
         c.copy(goldBorder);
       } else {
-        // Subtle fold shading variation across saffron veshti
         c.copy(Math.sin(x * 18 + y * 6) > 0.3 ? saffronDeep : saffron);
       }
     } else if (y >= -0.925) {

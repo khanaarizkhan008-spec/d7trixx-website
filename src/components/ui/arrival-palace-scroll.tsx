@@ -868,7 +868,7 @@ export function ArrivalPalaceScroll() {
   const parts = useRef<Partial<Record<Name, HTMLElement | null>>>({});
 
   const scrollState = useRef<ScrollState>({ progress: 0, activeSection: 0 });
-  const [lang, setLang] = useState<Lang>("en");
+  const [lang, setLang] = useState<Lang>("ta");
   const [reelFilter, setReelFilter] = useState<ReelCategory>("all");
   const lane = useId().replace(/[^a-zA-Z0-9_-]/g, "");
 
