@@ -9,46 +9,47 @@ export function LoaderOverlay() {
 
   useEffect(() => {
     if (!active && progress >= 100) {
-      const t = setTimeout(() => setDismissed(true), 450);
+      const t = setTimeout(() => setDismissed(true), 420);
       return () => clearTimeout(t);
     }
   }, [active, progress]);
 
   useEffect(() => {
-    const safety = setTimeout(() => setDismissed(true), 5000);
+    const safety = setTimeout(() => setDismissed(true), 4500);
     return () => clearTimeout(safety);
   }, []);
 
   if (dismissed) return null;
 
   const pct = Math.min(100, Math.round(progress));
+  const fading = !active && pct >= 100;
 
   return (
     <div
       className={`fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#141312] transition-opacity duration-700 ease-[cubic-bezier(0.32,0.72,0,1)] ${
-        !active && pct >= 100 ? "opacity-0 pointer-events-none" : "opacity-100"
+        fading ? "opacity-0 pointer-events-none" : "opacity-100"
       }`}
     >
-      <div className="w-full max-w-sm px-6">
-        <div className="flex items-center justify-between mb-3">
-          <span className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#c9a468]">
-            D7TRIXX // 3D STAGE
+      <div className="flex flex-col items-center gap-6 px-6">
+        {/* Minimal rotating editorial ring + serif monogram */}
+        <div className="relative flex h-20 w-20 items-center justify-center">
+          <span className="absolute inset-0 rounded-full border border-[#f3ebe0]/12" />
+          <span
+            className="absolute inset-0 rounded-full border border-transparent border-t-[#c9a468] animate-spin"
+            style={{ animationDuration: "1.6s" }}
+          />
+          <span className="font-serif italic text-2xl tracking-tight text-[#f3ebe0]">
+            D7
           </span>
-          <span className="font-mono text-xs text-[#f3ebe0]/70 tabular-nums">{pct}%</span>
         </div>
 
-        <div className="rounded-full border border-[#f3ebe0]/15 bg-[#1d1c1a] p-1">
-          <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#141312]">
-            <div
-              className="h-full rounded-full bg-[#c9a468] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
-              style={{ width: `${Math.max(pct, 6)}%` }}
-            />
-          </div>
+        {/* Hairline progress sweep */}
+        <div className="w-36 h-[1px] overflow-hidden bg-[#f3ebe0]/12">
+          <div
+            className="h-full bg-[#c9a468] transition-all duration-300 ease-[cubic-bezier(0.32,0.72,0,1)]"
+            style={{ width: `${Math.max(pct, 12)}%` }}
+          />
         </div>
-
-        <p className="mt-4 text-center text-[10px] uppercase tracking-[0.26em] text-[#f3ebe0]/45">
-          Calibrating Studio Lighting &amp; Mixamo Rig
-        </p>
       </div>
     </div>
   );
