@@ -186,65 +186,49 @@ const PROGRAMS = [
 
 type ReelCategory = "all" | "comedy" | "milkholic" | "challenge";
 
-const FAMOUS_REELS: {
+const FAMOUS_VIDEOS: {
   id: string;
   category: Exclude<ReelCategory, "all">;
-  views: string;
+  embedUrl: string;
   platform: string;
-  thumbnail: string;
   titleEn: string;
   titleTa: string;
   captionEn: string;
   captionTa: string;
-  url: string;
+  watchUrl: string;
 }[] = [
   {
-    id: "reel-1",
-    category: "comedy",
-    views: "3.1M+ Views",
-    platform: "Instagram Reel",
-    thumbnail: "/assets/thumbnails/post-comedy.jpg",
-    titleEn: "When the Preworkout Hits Too Hard",
-    titleTa: "Preworkout Over-aa Pona Moment",
-    captionEn: "Relatable Tamil & Malayalam gym skits, spotter fails, and zero-ego locker room humor.",
-    captionTa: "Gym-la friend spot panna vandhu panra alapparai & preworkout energy.",
-    url: "https://www.instagram.com/d7trixx/",
-  },
-  {
-    id: "reel-2",
-    category: "milkholic",
-    views: "2.4M+ Views",
-    platform: "YouTube Short",
-    thumbnail: "/assets/thumbnails/post-milkholic.jpg",
-    titleEn: "Milkholic: 1 Liter Milk & Natty Macros",
-    titleTa: "Milkholic: 1L Paal & Desi Protein",
-    captionEn: "What I eat in a day on a budget—proving dairy, paneer & home food build real size.",
-    captionTa: "Expensive supplement illama veetu saapadu & paal vechu daily protein hit.",
-    url: "https://www.youtube.com/@D7trixx",
-  },
-  {
-    id: "reel-3",
+    id: "vid-1",
     category: "challenge",
-    views: "2.8M+ Views",
-    platform: "Instagram Reel",
-    thumbnail: "/assets/thumbnails/post-challenge.jpg",
-    titleEn: "Chotta Bheem Strength Challenge",
-    titleTa: "Chotta Bheem Heavy Lift Challenge",
-    captionEn: "Public deadlift & arm-strength challenges pushing natural lifters to hit surprise PRs.",
-    captionTa: "Crowd munnadi heavy PR lift panni mass kaatra viral challenge.",
-    url: "https://www.instagram.com/d7trixx/",
+    embedUrl: "https://www.youtube.com/embed/CNKqnxaSUDU?si=UsUqwHNjq239scUg",
+    platform: "YouTube Featured",
+    titleEn: "Deepak S B (@D7trixx) — Featured Episode",
+    titleTa: "Deepak S B (@D7trixx) — Special Video",
+    captionEn: "Full-length lifting, natty physique, and unfiltered D7trixx humor straight from YouTube.",
+    captionTa: "Full workout, natty physique, and D7trixx style comedy straight-aa YouTube-la irundhu.",
+    watchUrl: "https://www.youtube.com/watch?v=CNKqnxaSUDU",
   },
   {
-    id: "reel-4",
+    id: "vid-2",
     category: "comedy",
-    views: "1.9M+ Views",
+    embedUrl: "https://www.youtube.com/embed/SYlA3MFyg5s",
     platform: "YouTube Short",
-    thumbnail: "/assets/thumbnails/post-diet.jpg",
-    titleEn: "Gym Bro vs Mom's Kitchen Diet",
-    titleTa: "Gym Bro vs Amma Samayal",
-    captionEn: "Trying to weigh rice while mom adds two extra ladles of ghee—every Indian lifter's life.",
-    captionTa: "Calories count panna pona amma extra nei oothura classic Indian gym struggle.",
-    url: "https://www.youtube.com/@D7trixx",
+    titleEn: "Viral Gym Comedy & Natty Lifting",
+    titleTa: "Viral Gym Comedy & Mass Lift",
+    captionEn: "Relatable Tamil & Malayalam gym humor and high-energy training clips.",
+    captionTa: "Gym-la nadakkura classic comedy & high-energy workout.",
+    watchUrl: "https://www.youtube.com/shorts/SYlA3MFyg5s",
+  },
+  {
+    id: "vid-3",
+    category: "milkholic",
+    embedUrl: "https://www.youtube.com/embed/G9UQLH-vZkw",
+    platform: "YouTube Short",
+    titleEn: "Milkholic Nutrition & Daily Fuel",
+    titleTa: "Milkholic Diet & Daily Fuel",
+    captionEn: "Budget-friendly natty nutrition, milk-powered gains, and zero-ego mindset.",
+    captionTa: "Veetu saapadu & paal vechu natty gains panra real formula.",
+    watchUrl: "https://www.youtube.com/shorts/G9UQLH-vZkw",
   },
 ];
 const BRAND_CODES = [
@@ -888,11 +872,11 @@ export function ArrivalPalaceScroll() {
   const [reelFilter, setReelFilter] = useState<ReelCategory>("all");
   const lane = useId().replace(/[^a-zA-Z0-9_-]/g, "");
 
-  const filteredReels = useMemo(
+  const filteredVideos = useMemo(
     () =>
       reelFilter === "all"
-        ? FAMOUS_REELS
-        : FAMOUS_REELS.filter((r) => r.category === reelFilter),
+        ? FAMOUS_VIDEOS
+        : FAMOUS_VIDEOS.filter((r) => r.category === reelFilter),
     [reelFilter]
   );
 
@@ -1380,50 +1364,49 @@ export function ArrivalPalaceScroll() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {filteredReels.map((reel) => (
-              <a
-                key={reel.id}
-                href={reel.url}
-                target="_blank"
-                rel="noreferrer"
-                className="group rounded-xl border border-[#f3ebe0]/12 bg-[#1d1c1a]/65 overflow-hidden flex flex-col justify-between transition-colors hover:border-[#c9a468]/60"
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            {filteredVideos.map((vid) => (
+              <div
+                key={vid.id}
+                className="rounded-xl border border-[#f3ebe0]/12 bg-[#1d1c1a]/65 overflow-hidden flex flex-col justify-between transition-colors hover:border-[#c9a468]/60"
               >
                 <div>
-                  {/* 16:9 Post Thumbnail */}
-                  <div className="relative aspect-video w-full overflow-hidden bg-[#141312]">
-                    <img
-                      src={reel.thumbnail}
-                      alt={lang === "ta" ? reel.titleTa : reel.titleEn}
-                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
+                  {/* Real Embedded YouTube Player */}
+                  <div className="relative aspect-video w-full bg-[#141312]">
+                    <iframe
+                      className="h-full w-full"
+                      src={vid.embedUrl}
+                      title={lang === "ta" ? vid.titleTa : vid.titleEn}
+                      frameBorder="0"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                      referrerPolicy="strict-origin-when-cross-origin"
+                      allowFullScreen
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#141312]/80 via-transparent to-transparent" />
-                    <span className="absolute top-3 left-3 rounded-full bg-[#141312]/80 border border-[#f3ebe0]/15 px-2.5 py-1 text-[9px] uppercase tracking-[0.18em] text-[#c9a468] backdrop-blur-sm">
-                      {reel.views}
-                    </span>
-                    <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-[#f3ebe0]/25 bg-[#141312]/85 text-[#f3ebe0] transition-transform duration-300 group-hover:scale-110 group-hover:border-[#c9a468]">
-                      <Play className="w-3.5 h-3.5 fill-current" />
-                    </span>
                   </div>
 
                   <div className="p-5 pb-0">
-                    <h4 className="font-serif text-2xl text-[#f3ebe0] leading-snug group-hover:text-[#c9a468] transition-colors">
-                      {lang === "ta" ? reel.titleTa : reel.titleEn}
+                    <h4 className="font-serif text-2xl text-[#f3ebe0] leading-snug">
+                      {lang === "ta" ? vid.titleTa : vid.titleEn}
                     </h4>
                     <p className="mt-2.5 text-xs leading-relaxed text-[#f3ebe0]/65">
-                      {lang === "ta" ? reel.captionTa : reel.captionEn}
+                      {lang === "ta" ? vid.captionTa : vid.captionEn}
                     </p>
                   </div>
                 </div>
 
                 <div className="mx-5 mt-5 mb-5 flex items-center justify-between border-t border-[#f3ebe0]/10 pt-3.5 text-[10px] uppercase tracking-[0.2em] text-[#f3ebe0]/55">
-                  <span>{reel.platform}</span>
-                  <span className="inline-flex items-center gap-1 text-[#c9a468]">
-                    Watch <ArrowUpRight className="w-3.5 h-3.5" />
-                  </span>
+                  <span>{vid.platform}</span>
+                  <a
+                    href={vid.watchUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-[#c9a468] hover:text-[#f3ebe0] transition-colors"
+                  >
+                    YouTube <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
                 </div>
-              </a>
+              </div>
             ))}
           </div>
         </div>

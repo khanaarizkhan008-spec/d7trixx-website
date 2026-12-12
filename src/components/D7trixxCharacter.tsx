@@ -97,17 +97,17 @@ function applyCharacterVertexColors(geometry: THREE.BufferGeometry) {
     const z = pos.getZ(i);
     const ax = Math.abs(x);
 
-    if (y > 0.805 || (y > 0.745 && z < 0.015 && ax < 0.14)) {
+    if (y > 0.808 || (y > 0.68 && z < -0.025 && ax < 0.14)) {
       c.copy(hair);
     } else if (y > 0.605 && ax < 0.13) {
       c.copy(skin);
-      if (z > 0.095 && y >= 0.735 && y <= 0.785 && ax < 0.014) {
+      // Clean small red tilak on center forehead
+      if (z > 0.095 && y >= 0.742 && y <= 0.785 && ax < 0.011) {
         c.copy(tilak);
-      } else if (z > 0.085 && y >= 0.715 && y <= 0.742 && ax >= 0.016 && ax <= 0.068) {
+      } else if (z > 0.098 && y >= 0.695 && y <= 0.712 && ax >= 0.025 && ax <= 0.041) {
+        // Subtle eye pupils only (no dark band across the eyes)
         c.copy(brow);
-      } else if (z > 0.082 && y >= 0.688 && y <= 0.714 && ax >= 0.016 && ax <= 0.056) {
-        c.copy(brow);
-      } else if (z > 0.082 && y >= 0.612 && y <= 0.652 && ax < 0.04) {
+      } else if (z > 0.088 && y >= 0.612 && y <= 0.648 && ax < 0.036) {
         c.copy(goatee);
       }
     } else if (y >= 0.545 && y <= 0.592 && ax < 0.105) {
