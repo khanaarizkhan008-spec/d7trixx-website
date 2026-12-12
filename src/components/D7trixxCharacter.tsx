@@ -66,6 +66,85 @@ function getAnimForProgress(p: number): AnimKey {
   return "finale";
 }
 
+/**
+ * Paint bind-pose vertex colors onto the UV-less Mixamo mesh to match
+ * the user's reference character palette (dark curly hair, red tilak,
+ * warm skin, 24K gold choker & bangles, saffron-orange veshti with gold
+ * border, and cream/gold juttis).
+ */
+function applyCharacterVertexColors(geometry: THREE.BufferGeometry) {
+  const pos = geometry.attributes.position;
+  if (!pos) return;
+
+  const colors = new Float32Array(pos.count * 3);
+  const c = new THREE.Color();
+
+  const hair = new THREE.Color("#231c1a");
+  const skin = new THREE.Color("#dc9b6e");
+  const brow = new THREE.Color("#261d1a");
+  const tilak = new THREE.Color("#d9261c");
+  const goatee = new THREE.Color("#4f3a30");
+  const gold = new THREE.Color("#f2b91b");
+  const saffron = new THREE.Color("#f25e0a");
+  const saffronDeep = new THREE.Color("#df4d04");
+  const goldBorder = new THREE.Color("#e8a828");
+  const juttiCream = new THREE.Color("#efe3c8");
+  const juttiGold = new THREE.Color("#d4a030");
+
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const y = pos.getY(i);
+    const z = pos.getZ(i);
+    const ax = Math.abs(x);
+
+    if (y > 0.805 || (y > 0.745 && z < 0.015 && ax < 0.14)) {
+      c.copy(hair);
+    } else if (y > 0.605 && ax < 0.13) {
+      c.copy(skin);
+      if (z > 0.095 && y >= 0.735 && y <= 0.785 && ax < 0.014) {
+        c.copy(tilak);
+      } else if (z > 0.085 && y >= 0.715 && y <= 0.742 && ax >= 0.016 && ax <= 0.068) {
+        c.copy(brow);
+      } else if (z > 0.082 && y >= 0.688 && y <= 0.714 && ax >= 0.016 && ax <= 0.056) {
+        c.copy(brow);
+      } else if (z > 0.082 && y >= 0.612 && y <= 0.652 && ax < 0.04) {
+        c.copy(goatee);
+      }
+    } else if (y >= 0.545 && y <= 0.592 && ax < 0.105) {
+      c.copy(gold);
+    } else if (y >= 0.505 && y <= 0.525 && ax < 0.095 && z > 0.03) {
+      c.copy(gold);
+    } else if (y > 0.155) {
+      c.copy(skin);
+      // Left wrist gold bangles in T-pose
+      if (x > 0.44 && y >= 0.34 && y <= 0.46) {
+        c.copy(gold);
+      }
+    } else if (y >= -0.84) {
+      if (y >= 0.115) {
+        c.copy(goldBorder);
+      } else if (y <= -0.775) {
+        c.copy(goldBorder);
+      } else if (z > 0.11 && x > -0.025 && x < 0.055) {
+        c.copy(goldBorder);
+      } else {
+        // Subtle fold shading variation across saffron veshti
+        c.copy(Math.sin(x * 18 + y * 6) > 0.3 ? saffronDeep : saffron);
+      }
+    } else if (y >= -0.925) {
+      c.copy(skin);
+    } else {
+      c.copy(z > 0.055 || y < -0.975 ? juttiGold : juttiCream);
+    }
+
+    colors[i * 3] = c.r;
+    colors[i * 3 + 1] = c.g;
+    colors[i * 3 + 2] = c.b;
+  }
+
+  geometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
+}
+
 export function D7trixxCharacter({ scrollState, forcedAnim }: D7trixxCharacterProps) {
   const groupRef = useRef<THREE.Group>(null);
   const mixerRef = useRef<THREE.AnimationMixer | null>(null);
@@ -84,11 +163,11 @@ export function D7trixxCharacter({ scrollState, forcedAnim }: D7trixxCharacterPr
 
   const characterModel = useMemo(() => {
     const root = heroFbx;
-    const studioMaterial = new THREE.MeshStandardMaterial({
-      color: new THREE.Color("#d8cfc2"),
-      roughness: 0.36,
-      metalness: 0.22,
-      envMapIntensity: 1.25,
+    const coloredMaterial = new THREE.MeshStandardMaterial({
+      vertexColors: true,
+      roughness: 0.44,
+      metalness: 0.14,
+      envMapIntensity: 1.1,
     });
 
     root.traverse((child) => {
@@ -96,10 +175,13 @@ export function D7trixxCharacter({ scrollState, forcedAnim }: D7trixxCharacterPr
         const mesh = child as THREE.Mesh;
         mesh.castShadow = true;
         mesh.receiveShadow = true;
-        if (mesh.geometry && !mesh.geometry.attributes.normal) {
-          mesh.geometry.computeVertexNormals();
+        if (mesh.geometry) {
+          if (!mesh.geometry.attributes.normal) {
+            mesh.geometry.computeVertexNormals();
+          }
+          applyCharacterVertexColors(mesh.geometry);
         }
-        mesh.material = studioMaterial;
+        mesh.material = coloredMaterial;
       }
     });
 

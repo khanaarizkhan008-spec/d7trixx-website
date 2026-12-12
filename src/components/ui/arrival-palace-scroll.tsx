@@ -191,6 +191,7 @@ const FAMOUS_REELS: {
   category: Exclude<ReelCategory, "all">;
   views: string;
   platform: string;
+  thumbnail: string;
   titleEn: string;
   titleTa: string;
   captionEn: string;
@@ -202,6 +203,7 @@ const FAMOUS_REELS: {
     category: "comedy",
     views: "3.1M+ Views",
     platform: "Instagram Reel",
+    thumbnail: "/assets/thumbnails/post-comedy.jpg",
     titleEn: "When the Preworkout Hits Too Hard",
     titleTa: "Preworkout Over-aa Pona Moment",
     captionEn: "Relatable Tamil & Malayalam gym skits, spotter fails, and zero-ego locker room humor.",
@@ -213,6 +215,7 @@ const FAMOUS_REELS: {
     category: "milkholic",
     views: "2.4M+ Views",
     platform: "YouTube Short",
+    thumbnail: "/assets/thumbnails/post-milkholic.jpg",
     titleEn: "Milkholic: 1 Liter Milk & Natty Macros",
     titleTa: "Milkholic: 1L Paal & Desi Protein",
     captionEn: "What I eat in a day on a budget—proving dairy, paneer & home food build real size.",
@@ -224,6 +227,7 @@ const FAMOUS_REELS: {
     category: "challenge",
     views: "2.8M+ Views",
     platform: "Instagram Reel",
+    thumbnail: "/assets/thumbnails/post-challenge.jpg",
     titleEn: "Chotta Bheem Strength Challenge",
     titleTa: "Chotta Bheem Heavy Lift Challenge",
     captionEn: "Public deadlift & arm-strength challenges pushing natural lifters to hit surprise PRs.",
@@ -235,6 +239,7 @@ const FAMOUS_REELS: {
     category: "comedy",
     views: "1.9M+ Views",
     platform: "YouTube Short",
+    thumbnail: "/assets/thumbnails/post-diet.jpg",
     titleEn: "Gym Bro vs Mom's Kitchen Diet",
     titleTa: "Gym Bro vs Amma Samayal",
     captionEn: "Trying to weigh rice while mom adds two extra ladles of ghee—every Indian lifter's life.",
@@ -1382,26 +1387,37 @@ export function ArrivalPalaceScroll() {
                 href={reel.url}
                 target="_blank"
                 rel="noreferrer"
-                className="group rounded-xl border border-[#f3ebe0]/12 bg-[#1d1c1a]/65 p-5 flex flex-col justify-between transition-colors hover:border-[#c9a468]/60"
+                className="group rounded-xl border border-[#f3ebe0]/12 bg-[#1d1c1a]/65 overflow-hidden flex flex-col justify-between transition-colors hover:border-[#c9a468]/60"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#c9a468]">
+                  {/* 16:9 Post Thumbnail */}
+                  <div className="relative aspect-video w-full overflow-hidden bg-[#141312]">
+                    <img
+                      src={reel.thumbnail}
+                      alt={lang === "ta" ? reel.titleTa : reel.titleEn}
+                      className="h-full w-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#141312]/80 via-transparent to-transparent" />
+                    <span className="absolute top-3 left-3 rounded-full bg-[#141312]/80 border border-[#f3ebe0]/15 px-2.5 py-1 text-[9px] uppercase tracking-[0.18em] text-[#c9a468] backdrop-blur-sm">
                       {reel.views}
                     </span>
-                    <span className="flex h-8 w-8 items-center justify-center rounded-full border border-[#f3ebe0]/15 bg-[#141312] text-[#f3ebe0] transition-transform duration-300 group-hover:scale-110 group-hover:border-[#c9a468]">
+                    <span className="absolute bottom-3 right-3 flex h-8 w-8 items-center justify-center rounded-full border border-[#f3ebe0]/25 bg-[#141312]/85 text-[#f3ebe0] transition-transform duration-300 group-hover:scale-110 group-hover:border-[#c9a468]">
                       <Play className="w-3.5 h-3.5 fill-current" />
                     </span>
                   </div>
-                  <h4 className="mt-4 font-serif text-2xl text-[#f3ebe0] leading-snug group-hover:text-[#c9a468] transition-colors">
-                    {lang === "ta" ? reel.titleTa : reel.titleEn}
-                  </h4>
-                  <p className="mt-2.5 text-xs leading-relaxed text-[#f3ebe0]/65">
-                    {lang === "ta" ? reel.captionTa : reel.captionEn}
-                  </p>
+
+                  <div className="p-5 pb-0">
+                    <h4 className="font-serif text-2xl text-[#f3ebe0] leading-snug group-hover:text-[#c9a468] transition-colors">
+                      {lang === "ta" ? reel.titleTa : reel.titleEn}
+                    </h4>
+                    <p className="mt-2.5 text-xs leading-relaxed text-[#f3ebe0]/65">
+                      {lang === "ta" ? reel.captionTa : reel.captionEn}
+                    </p>
+                  </div>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-[#f3ebe0]/10 pt-3.5 text-[10px] uppercase tracking-[0.2em] text-[#f3ebe0]/55">
+                <div className="mx-5 mt-5 mb-5 flex items-center justify-between border-t border-[#f3ebe0]/10 pt-3.5 text-[10px] uppercase tracking-[0.2em] text-[#f3ebe0]/55">
                   <span>{reel.platform}</span>
                   <span className="inline-flex items-center gap-1 text-[#c9a468]">
                     Watch <ArrowUpRight className="w-3.5 h-3.5" />
